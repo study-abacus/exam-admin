@@ -10,7 +10,7 @@ export type QuestionCreate = {
 
 export const listQuestions = (examinationId?: number) =>
   useQuery(['questions', examinationId], async () => {
-    const response = await client.get(`/api/admin/examination/${examinationId}/questions`);
+    const response = await client.get(`/api/admin/question/examination/${examinationId}`);
     return response.data;
   }, { enabled: !!examinationId });
 
@@ -66,7 +66,7 @@ export type AnswerCreate = {
 
 export const listAnswers = (questionId?: number) =>
   useQuery(['answers', questionId], async () => {
-    const response = await client.get(`/api/admin/answer/${questionId}/answers`);
+    const response = await client.get(`/api/admin/answer/question/${questionId}`);
     return response.data;
   }, { enabled: !!questionId });
 
@@ -104,7 +104,7 @@ export type QuesChoiceCreate = {
 
 export const listQuesChoices = (questionId?: number) =>
   useQuery(['queschoices', questionId], async () => {
-    const response = await client.get(`/api/admin/queschoice/${questionId}/queschoices`);
+    const response = await client.get(`/api/admin/queschoice/question/${questionId}`);
     return response.data;
   }, { enabled: !!questionId });
 
@@ -112,7 +112,7 @@ export const createQuesChoice = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ questionId, data }: { questionId: number; data: QuesChoiceCreate }) => {
-      const response = await client.post(`/api/admin/queschoice/${questionId}`, data);
+      const response = await client.post(`/api/admin/queschoice/question/${questionId}`, data);
       return response.data;
     },
     onSuccess: () => {
